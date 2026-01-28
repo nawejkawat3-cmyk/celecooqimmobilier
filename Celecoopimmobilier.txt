@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CELE COOP IMMOBILIER – Agence immobilière à Kinshasa</title>
+  <meta name="description" content="CELE COOP IMMOBILIER vous accompagne dans la location, la vente et le conseil immobilier à Kinshasa.">
+  <style>
+    :root {
+      --bleu: #0a3d62;
+      --or: #f1c40f;
+      --fond: #f5f7fa;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--fond);
+      color: #333;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--bleu);
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      z-index: 100;
+    }
+    header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+    nav { margin-top: 10px; }
+    nav a { color: #fff; margin: 0 10px; text-decoration: none; font-weight: 600; }
+    section { padding: 35px 20px; margin: 15px; background: #fff; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+    h2 { color: var(--bleu); text-align: center; margin-bottom: 25px; }
+    #accueil { background: linear-gradient(rgba(10,61,98,0.9), rgba(10,61,98,0.9)), url('https://images.unsplash.com/photo-1568605114967-8130f3a36994'); background-size: cover; background-position: center; color: #fff; text-align: center; }
+    #accueil h2 { font-size: 26px; }
+    #accueil p { font-size: 18px; }
+    .btn { display: inline-block; background: var(--or); color: #000; padding: 12px 18px; border-radius: 30px; text-decoration: none; font-weight: bold; margin-top: 15px; transition: 0.3s; text-align: center; }
+    .btn:hover { transform: scale(1.05); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: #fff; padding: 20px; border-radius: 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); transition: 0.3s; }
+    .card:hover { transform: translateY(-8px); }
+    .card h3 { color: var(--bleu); }
+    .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+    form { display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin: auto; }
+    input, select, textarea { padding: 12px; border-radius: 10px; border: 1px solid #ccc; font-size: 16px; }
+    footer { background: var(--bleu); color: #fff; text-align: center; padding: 20px; margin-top: 30px; font-size: 14px; }
+    .whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; padding: 14px 18px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    .card .btn { background: #25D366; color: #fff; }
+    .card .btn:hover { background: #1ebe5d; }
+    #filtres select, #filtres button { padding: 10px; border-radius: 8px; margin-right: 8px; font-size: 16px; border: 1px solid #ccc; }
+    #filtres button { background: var(--or); color: #000; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>CELE COOP IMMOBILIER</h1>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#services">Services</a>
+    <a href="#biens">Biens</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="accueil">
+  <h2>Trouvez votre maison idéale à Kinshasa</h2>
+  <p>Location • Vente • Conseil immobilier</p>
+  <a class="btn" href="#contact">Nous contacter</a>
+</section>
+
+<section id="services">
+  <h2>Nos services</h2>
+  <div class="cards">
+    <div class="card"><h3>🏠 Location</h3><p>Maisons et appartements vérifiés.</p></div>
+    <div class="card"><h3>🏢 Vente</h3><p>Biens sécurisés avec accompagnement.</p></div>
+    <div class="card"><h3>🤝 Conseil</h3><p>Assistance honnête et professionnelle.</p></div>
+  </div>
+</section>
+
+<section id="biens">
+  <h2>Biens disponibles</h2>
+
+  <div id="filtres" style="text-align:center; margin-bottom:20px;">
+    <select id="filtre-type">
+      <option value="">Tous les types</option>
+      <option value="Location">Location</option>
+      <option value="Vente">Vente</option>
+    </select>
+    <select id="filtre-quartier">
+      <option value="">Tous les quartiers</option>
+      <option value="Lemba">Lemba</option>
+      <option value="Gombe">Gombe</option>
+      <option value="Ngaba">Ngaba</option>
+    </select>
+    <button class="btn" onclick="appliquerFiltres()">Filtrer</button>
+  </div>
+
+  <div class="cards" id="liste-biens"></div>
+</section>
+
+<section id="contact">
+  <h2>Contactez-nous</h2>
+  <form onsubmit="envoyerWhatsApp(); return false;">
+    <input type="text" id="nom" placeholder="Votre nom" required>
+    <input type="tel" id="telephone" placeholder="Votre téléphone" required>
+    <select id="type" required>
+      <option value="">Type de bien recherché</option>
+      <option value="Location">Location</option>
+      <option value="Vente">Vente</option>
+    </select>
+    <input type="text" id="budget" placeholder="Votre budget (ex: 300$)">
+    <textarea id="message" placeholder="Votre message" rows="4"></textarea>
+    <button type="submit" class="btn">Envoyer</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 CELE COOP IMMOBILIER <br> Professionnalisme • Honnêteté • Confiance
+</footer>
+
+<a class="whatsapp" href="https://wa.me/243836252919?text=Bonjour%20je%20viens%20du%20site%20CELE%20COOP%20IMMOBILIER">
+  💬 WhatsApp
+</a>
+
+<script>
+const numeroWhatsApp = "243836252919";
+
+const biens = [
+  { titre: "Maison 1 chambre – Lemba", prix: "300 $ / mois", description: "Salon, cuisine, salle de bain", image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994", type: "Location", quartier: "Lemba" },
+  { titre: "Appartement moderne – Gombe", prix: "Prix sur demande", description: "Appartement sécurisé", image: "https://images.unsplash.com/photo-1572120360610-d971b9b78827", type: "Vente", quartier: "Gombe" },
+  { titre: "Maison 2 chambres – Ngaba", prix: "450 $ / mois", description: "Parking, eau, électricité", image: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c", type: "Location", quartier: "Ngaba" }
+];
+
+const container = document.getElementById("liste-biens");
+
+function afficherBiens(liste) {
+  container.innerHTML = "";
+  liste.forEach(bien => {
+    const message = encodeURIComponent(`Bonjour CELE COOP IMMOBILIER,\nJe suis intéressé par ce bien :\n${bien.titre}\nPrix : ${bien.prix}`);
+    container.innerHTML += `
+      <div class="card">
+        <img src="${bien.image}" alt="${bien.titre}">
+        <h3>${bien.titre}</h3>
+        <p>${bien.description}</p>
+        <p><strong>${bien.prix}</strong></p>
+        <a class="btn" href="https://wa.me/${numeroWhatsApp}?text=${message}" target="_blank">💬 WhatsApp</a>
+      </div>
+    `;
+  });
+}
+
+afficherBiens(biens);
+
+function appliquerFiltres() {
+  const type = document.getElementById("filtre-type").value;
+  const quartier = document.getElementById("filtre-quartier").value;
+  const filtres = biens.filter(bien => (type === "" || bien.type === type) && (quartier === "" || bien.quartier === quartier));
+  afficherBiens(filtres);
+}
+
+function envoyerWhatsApp() {
+  let nom = document.getElementById("nom").value;
+  let tel = document.getElementById("telephone").value;
+  let type = document.getElementById("type").value;
+  let budget = document.getElementById("budget").value;
+  let message = document.getElementById("message").value;
+  let texte = `Bonjour CELE COOP IMMOBILIER,%0ANom : ${nom}%0ATéléphone : ${tel}%0AType : ${type}%0ABudget : ${budget}%0AMessage : ${message}`;
+  let url = "https://wa.me/243836252919?text=" + texte;
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
